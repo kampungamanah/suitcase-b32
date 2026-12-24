@@ -86,6 +86,12 @@ def main():
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(winner + "\n")
+    # Read the delivered file back: it must be exactly the winner plus
+    # one trailing newline, so a truncated or padded write cannot pass.
+    with open("/output/entry.txt", encoding="utf-8") as fh:
+        delivered = fh.read()
+    assert delivered == winner + "\n", "entry.txt must hold winner + newline"
+    assert delivered.count("\n") == 1 and len(delivered) == top["chars"] + 1
     print("WINNER:", winner)
     print(f"chars={top['chars']} words={top['words']} "
           f"specifics={len(top['specifics'])} {top['specifics']} "
